@@ -16,6 +16,8 @@ import Day18.Part1
 import Day18.Part2
 import Day19.Part1
 import Day19.Part2
+import Day20.Part1
+import Day20.Part2
 solveDay :: String -> String -> IO ()
 solveDay "15" "1" = Day15.Part1.solve
 solveDay "15" "2" = Day15.Part2.solve
@@ -27,6 +29,8 @@ solveDay "18" "1" = Day18.Part1.solve
 solveDay "18" "2" = Day18.Part2.solve
 solveDay "19" "1" = Day19.Part1.solve
 solveDay "19" "2" = Day19.Part2.solve
+solveDay "20" "1" = Day20.Part1.solve
+solveDay "20" "2" = Day20.Part2.solve
 -- AUTOGEN-END
 
 -- solveDay :: String -> String -> IO ()
