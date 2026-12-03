@@ -25,6 +25,8 @@ library
       Day01.Part2
       Day02.Part1
       Day02.Part2
+      Day03.Part1
+      Day03.Part2
   other-modules:
       Paths_AdventOfCode2026
   autogen-modules:
