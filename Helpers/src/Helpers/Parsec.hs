@@ -1,6 +1,6 @@
 {-# LANGUAGE TupleSections #-}
 module Helpers.Parsec (
-  number, 
+  number,
   numberInteger,
   parseInput,
   parseInputWithState,
@@ -14,8 +14,9 @@ module Helpers.Parsec (
   sepBy1',
   spaces,
   point2D,
-  point3D) where
-import Text.ParserCombinators.Parsec (GenParser, option, parse, (<|>), try, runParser, many1, SourcePos, getPosition, sourceColumn)
+  point3D,
+  choice') where
+import Text.ParserCombinators.Parsec (GenParser, option, parse, (<|>), try, runParser, many1, SourcePos, getPosition, sourceColumn, choice)
 import Helpers.Input (readInt, orFail)
 import Control.Applicative (some)
 import Text.ParserCombinators.Parsec.Char (digit, char)
@@ -66,10 +67,13 @@ sepBy1' a sep = (:) <$> a <*> f
 tryMaybe :: StatefulParser s a -> StatefulParser s (Maybe a)
 tryMaybe a = try (Just <$> a) <|> return Nothing
 
+choice' :: [StatefulParser s a] -> StatefulParser s a
+choice' = choice . map try
+
 point2D :: Parser Point
 point2D = newPoint <$> (number <* char ',') <*> number
 
-point3D :: Parser Point 
+point3D :: Parser Point
 point3D = newPoint3 <$> (number <* char ',') <*> (number <* char ',') <*> number
 
 parseInput :: StatefulParser () a -> IO a
@@ -84,7 +88,7 @@ parsePoint func = do
     fmap (newPoint (sourceColumn pos) (sourceLine pos), ) . func <$> noneOf "\r\n"
 
 parsePoints :: (Char -> Maybe a) -> StatefulParser SourcePos [(Point, a)]
-parsePoints f = catMaybes . concat <$> many1 (parsePoint f) `sepEndBy1` endOfLine
+parsePoints f = concatMap catMaybes <$> many1 (parsePoint f) `sepEndBy1` endOfLine
 
 parseGrid :: (Char ->  a) -> IO (Map Point a)
 parseGrid f = parseGridMaybe (return . f)
